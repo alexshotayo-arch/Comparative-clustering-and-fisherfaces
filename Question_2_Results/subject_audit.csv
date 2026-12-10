@@ -1,0 +1,16 @@
+subject,distinct,duplicate_groups
+1,10,
+2,9,noglasses = normal
+3,9,noglasses = normal
+4,9,normal = sad
+5,10,
+6,9,noglasses = normal
+7,9,noglasses = normal
+8,9,glasses = normal
+9,9,noglasses = normal
+10,10,
+11,10,
+12,9,noglasses = normal
+13,10,
+14,9,noglasses = normal
+15,10,

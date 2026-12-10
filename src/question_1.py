@@ -18,7 +18,6 @@ print('scikit-learn:', sklearn.__version__)
 for name, d in DATA.items():
     print(name, d.data.shape, 'class counts:', np.bincount(d.target))
 
-
 # %%
 def unit_rows(A):
     norms = np.linalg.norm(A, axis=1, keepdims=True)
@@ -45,7 +44,6 @@ for name, d in DATA.items():
     Z = whiten(X)
     print(name, 'max whitening covariance error:',
           np.max(np.abs(np.cov(Z, rowvar=False) - np.eye(X.shape[1]))))
-
 
 # %%
 def losses(X, C, method):
@@ -92,7 +90,6 @@ def matched_accuracy(y, labels):
     row, col = linear_sum_assignment(-table)
     return table[row, col].sum() / len(y)
 
-
 # %%
 records, best_runs = [], {}
 for name, d in DATA.items():
@@ -126,7 +123,6 @@ summary = results.groupby(['Dataset', 'Measure'], sort=False).agg(
 print('Completed runs:', len(results))
 display(summary.round(4))
 
-
 # %%
 for name in DATA:
     s = summary[summary.Dataset == name]
@@ -138,7 +134,6 @@ for name in DATA:
     ax.axhline(0, linewidth=0.8)
     fig.tight_layout()
     plt.show()
-
 
 # %%
 for name, d in DATA.items():
@@ -159,7 +154,6 @@ for name, d in DATA.items():
     fig.tight_layout()
     plt.show()
 
-
 # %%
 for name in DATA:
     s = summary[summary.Dataset == name].sort_values('ARI_mean', ascending=False)
@@ -171,7 +165,6 @@ for name in DATA:
 # Export the measured values for the report (optional).
 results.to_csv('HW3_Q1_trials.csv', index=False)
 summary.to_csv('HW3_Q1_summary.csv', index=False)
-
 
 # %%
 def pooled_variant(X, idx, shrinkage=0.1, max_iter=300):
@@ -203,7 +196,6 @@ results.to_csv('q1_trials.csv',index=False); summary.to_csv('q1_summary.csv',ind
 pooled.to_csv('q1_pooled_trials.csv',index=False); pooled_summary.to_csv('q1_pooled_summary.csv',index=False)
 display(pooled_summary); print(pooled.groupby(['Dataset','Status']).size())
 print(pd.DataFrame(DATA['Wine'].data,columns=DATA['Wine'].feature_names).skew().abs().sort_values(ascending=False).head(3))
-
 
 # %%
 fig,axes=plt.subplots(1,3,figsize=(10,3.4),sharex=True,sharey=True)
