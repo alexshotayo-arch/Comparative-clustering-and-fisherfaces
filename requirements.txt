@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+opencv-python-headless
+Pillow
+IPython
+jupyter
