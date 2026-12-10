@@ -1,0 +1,9 @@
+archive.zip
+*.zip
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+hw3_q2_results/
+HW3_Q1_*.csv
+q1_*.csv
